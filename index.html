@@ -717,7 +717,7 @@ function viewFor(pid){
     cat:none?'':H.cat,
     task:H.set.mode==='imp'&&!none&&(ph==='results'||(at&&H.crs[at[0]]&&H.crs[at[0]].parts[at[1]].imp))?H.task:'',
     turn:H.set.mode==='line'&&ph==='draw'&&H.order?{pid:H.order[H.turn],n:H.turn,of:H.order.length}:null,
-    crs:none?[]:H.crs.map((c,ci)=>({name:H.set.mode!=='free'?(ph==='results'?H.word:''):(open?c.parts.map(p=>p.word).join('־'):''),parts:c.parts.map((p,pi)=>{const own=!!at&&at[0]===ci&&at[1]===pi;return {pid:p.pid,label:p.label,sug:ph==='pick'&&own&&p.sug?p.sug.map(x=>x.w):null,col:p.col||null,by:H.set.mode==='free'&&open?p.by:null,word:H.set.mode==='free'?(own||open?p.word:''):(ph==='results'||(own&&(!p.imp||H.set.mode==='imp'))||(!at&&ph!=='draw')?p.word:''),imp:H.set.mode!=='free'&&(ph==='results'||own)?!!p.imp:false,votes:ph==='results'?p.votes||0:0}})})),
+    crs:none?[]:H.crs.map((c,ci)=>({name:H.set.mode!=='free'?(ph==='results'?H.word:''):(open?c.parts.map(p=>p.word).join('־'):''),parts:c.parts.map((p,pi)=>{const own=!!at&&at[0]===ci&&at[1]===pi;return {pid:p.pid,label:p.label,sug:ph==='pick'&&own&&p.sug?p.sug.map(x=>x.w):null,col:p.col||null,by:H.set.mode==='free'&&open?p.by:null,word:H.set.mode==='free'?(own||open?p.word:''):(ph==='results'||(own&&(!p.imp||H.set.mode==='imp'))||(!at&&ph!=='draw')?p.word:''),imp:H.set.mode!=='free'&&(ph==='results'||(own&&H.set.mode!=='imp'))?!!p.imp:false,votes:ph==='results'?p.votes||0:0}})})),
     sent:ph==='vote'?pid in H.votes:ph==='pick'?H.done.has(pid):false,
     res:ph==='results'?H.res:null};
 }
@@ -883,7 +883,7 @@ function home(){
     <li>כל סבב, כולם מציירים ביחד <b>יצור אחד</b>. כל אחד מצייר חלק אחר: ראש, גוף, רגליים…</li>
     <li><b>🎨 חופשי:</b> כל אחד בוחר בסוד מה החלק שלו יהיה. בסוף מצביעים על החלק הכי מצחיק.</li>
     <li><b>✏️ קו אחד:</b> כולם מציירים על אותו דף, וכל אחד בתורו מוסיף קו אחד בצבע שלו. המתחזה לא יודע את המילה. בסוף מצביעים מי הוסיף את הקווים המוזרים.</li>
-    <li><b>🎭 המשימה הסודית:</b> כולם מציירים את אותה מילה, ושחקן אחד מקבל הוראה סודית, למשל "צייר/י כלב כאילו הוא בן 100". בסוף מצביעים למי הייתה המשימה. מי שזיהה מקבל 2 נקודות, ואם המתחזה ברח הוא מקבל 3.</li>
+    <li><b>🎭 המשימה הסודית:</b> כולם מקבלים משימה, למשל "צייר/י כלב". שחקן אחד מקבל משימה קצת שונה, למשל "צייר/י כלב כאילו הוא בן 100", והוא לא יודע שהיא שונה! בסוף מצביעים למי הייתה המשימה השונה. מי שזיהה מקבל 2 נקודות, ואם המתחזה ברח הוא מקבל 3.</li>
   </ol></div>
   <footer>הכינוי, הדמות והמילים נשמרים רק אצלכם בטלפון. הציורים לא נשמרים בשום שרת.</footer>`;
 }
@@ -897,7 +897,7 @@ function lobby(){
   </div>
   <h2 class="htitle">מי מחובר? (${on.length})</h2>
   <div class="bigpl">${on.map(p=>`<div class="bp">${ch(p.av,96,ui.known.has(p.id)?'jump':'pop')}<b>${esc(p.name)}</b>${p.id==='host'?'<small>👑 פתח את החדר</small>':p.id===V.me?'<small>זה את/ה</small>':''}</div>`).join('')}</div>
-  <div class="modes">${[['free','🎨','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','🎭','המשימה הסודית','כולם מציירים אותה מילה, ולאחד יש הוראה סודית (3+)'],['line','✏️','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}><span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="modes">${[['free','🎨','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','🎭','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','✏️','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}><span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
   ${isHost?`<button class="btn pri huge" id="start" ${on.length<mn?'disabled':''}>${on.length<mn?`מחכים לחברים… (צריך ${mn} לפחות)`:'מתחילים! 🧟'}</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים ש${esc((V.players.find(p=>p.id==='host')||{}).name||'המארח')} יתחיל<span class="dots"></span></b></div>`}`;
 }
 const rlabel=()=>`סבב ${V.round+1} מתוך ${V.set.rounds}${V.bonus?' · בונוס!':''}`;
@@ -925,13 +925,13 @@ function voteScreenL(){
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${big}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
   return `<h2 class="htitle">מי המתחזה? 🕵️</h2>${timer()}${big}<div class="card"><div class="vparts">${cr.parts.map((p,pi)=>{const own=V.mine&&V.mine[1]===pi;return `<button class="chip vp" data-vp="0-${pi}" aria-pressed="false" ${own?'disabled':''}><i class="sw0" style="background:${p.col}"></i>${avOf(p.pid,30)}<span style="flex:1">${nm(p.pid)}${own?' (את/ה)':''}</span></button>`}).join('')}</div></div><button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
 }
+const myTask=p=>V.task||'צייר/י '+p.word;
 function drawScreen(){
   if(V.set.mode==='line')return drawScreenL();
   if(V.set.mode!=='imp')return drawScreenF();
   if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסבב הבא גם אתם מציירים, ובינתיים תוכלו להצביע.</div></div></div><div id="status" class="status"></div>`;
   const [ci,pi]=V.mine,p=V.crs[ci].parts[pi];
-  const card=p.imp?`<div class="card mission imp"><div class="lbl">🎭 יש לך <b>משימה סודית!</b></div><div class="wd">צייר/י<b>${esc(p.word)}</b></div><div class="lbl">ההוראה הסודית שלך: <b style="font-size:20px">${esc(V.task)}</b></div><div class="lbl">אל תהיה/י ברור/ה מדי, שלא יתפסו אותך 🤫</div></div>`
-    :`<div class="card mission"><div class="lbl">צייר/י</div><div class="wd"><b>${esc(p.word)}</b></div><div class="lbl">⚠️ למישהו מכם יש משימה סודית שמשנה את הציור. מי מצייר מוזר?</div></div>`;
+  const card=`<div class="card mission"><div class="lbl">🎭 המשימה שלך</div><div class="wd"><b style="font-size:clamp(22px,6vw,34px)">${esc(myTask(p))}</b></div><div class="lbl">⚠️ אחד מכם קיבל משימה קצת שונה משל כולם, ואולי הוא בכלל לא יודע. תסתכלו בציורים למטה ונסו לגלות מי!</div></div>`;
   return `<h2 class="htitle">${rlabel()}</h2>${card}
   <div class="peekrow">${gridC(ci,(q,qi,cvs)=>qi===pi?'':`<figure class="dcell sm">${cvs}<b>${nm(q.pid)}</b></figure>`)}</div>
   ${timer()}
@@ -959,7 +959,7 @@ function voteScreen(){
   if(V.set.mode==='line')return voteScreenL();
   if(V.set.mode!=='imp')return voteScreenF();
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${V.crs.map((c,ci)=>fullC(ci)).join('')}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
-  let h=`<h2 class="htitle">למי הייתה המשימה הסודית? 🎭</h2>${timer()}`;
+  let h=`<h2 class="htitle">למי הייתה משימה שונה? 🎭</h2>${timer()}`;
   h+=`<p class="mute small" style="color:#fff;text-align:center;margin-top:0">לחצו על הציור שנראה לכם מוזר</p>`+gridC(0,(q,qi,cvs)=>{const own=V.mine&&V.mine[1]===qi;return `<button class="dcell vp" data-vp="0-${qi}" aria-pressed="false" ${own?'disabled':''}>${cvs}<b>${nm(q.pid)}${own?' (את/ה)':''}</b></button>`});
   return h+`<button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
 }
@@ -968,13 +968,13 @@ function resultsScreen(){
   const r=V.res;let h=`<div class="card" style="text-align:center"><div class="mute small">המילה הייתה</div><div class="bigword">${esc(r.word)}</div>${r.wby?`<div class="mute small">(מילה של ${nm(r.wby)})</div>`:''}</div>`;
   V.crs.forEach((c,ci)=>{
     const ip=c.parts.find(p=>p.imp),ok=r.caught[ci];
-    h+=`<div class="card reveal-imp ${ok?'ok':'no'}">${avOf(ip.pid,80,ok?'':'jump')}<div><div class="mute small">${r.task?'המשימה הסודית הייתה אצל':'המתחזה היה'}</div><b>${nm(ip.pid)}</b><div>${ok?'🚨 נתפס!':'😎 ברח לכם!'}</div>${r.task?`<div style="margin-top:6px">🎭 ההוראה: <b style="font-size:20px;display:inline">${esc(r.task)}</b></div>`:''}</div></div>`;
+    h+=`<div class="card reveal-imp ${ok?'ok':'no'}">${avOf(ip.pid,80,ok?'':'jump')}<div><div class="mute small">${r.task?'המשימה השונה הייתה אצל':'המתחזה היה'}</div><b>${nm(ip.pid)}</b><div>${ok?'🚨 נתפס!':'😎 ברח לכם!'}</div>${r.task?`<div style="margin-top:6px">🎭 המשימה שלו: <b style="font-size:20px;display:inline">${esc(r.task)}</b></div><div class="mute small">כל השאר: צייר/י ${esc(r.word)}</div>`:''}</div></div>`;
     if(V.set.mode==='line'){h+=`<div class="cvwrap"><canvas data-one="0-0" style="width:100%;display:block"></canvas></div><div class="card"><table class="ptab">${c.parts.map(q=>`<tr${q.imp?' class="top"':''}><td><i class="sw0" style="background:${q.col}"></i></td><td>${avOf(q.pid,32)}</td><td><div class="w">${nm(q.pid)}${q.imp?' 🤫':''}</div></td><td style="text-align:left;font-weight:700;white-space:nowrap">${q.votes?'🗳️ '+q.votes:''}</td></tr>`).join('')}</table></div>`;return}
     h+=gridC(ci,(q,qi,cvs)=>`<figure class="dcell${q.imp?' isimp':''}">${cvs}<b>${nm(q.pid)}${q.imp?' 🤫':''}</b><small>${q.votes?'🗳️ '+(q.votes===1?'קול אחד':q.votes+' קולות'):'&nbsp;'}</small></figure>`);
   });
   const b=V.players.slice().sort((a,c)=>c.score-a.score);
   h+=`<div class="card board">${b.map((p,i)=>`<div class="pl"><span class="n">${i+1}</span>${ch(p.av,36)}${esc(p.name)}${r.gain[p.id]?` <small style="color:var(--g)">+${r.gain[p.id]}</small>`:''}<b>${p.score}</b></div>`).join('')}</div>
-  <p class="mute small" style="color:#fff;text-align:center">${V.set.mode==='imp'?'זיהיתם את המשימה? כל מי שהצביע נכון +2. המתחזה ברח? הוא מקבל +3.':'תפסתם את המתחזה? כל מי שהצביע עליו +1. הוא ברח? הוא מקבל +2.'}</p>`;
+  <p class="mute small" style="color:#fff;text-align:center">${V.set.mode==='imp'?'זיהיתם את המשימה השונה? כל מי שהצביע נכון +2. אם לא, המתחזה מקבל +3.':'תפסתם את המתחזה? כל מי שהצביע עליו +1. הוא ברח? הוא מקבל +2.'}</p>`;
   const last=V.round+1>=V.set.rounds;
   h+=isHost?`<button class="btn pri" id="next" style="width:100%">${last?'לסיכום המשחק':'לסבב הבא'}</button>${timer()}`:`<div class="card wait">${ch(me.av,50)}<b>מחכים שהמארח ימשיך<span class="dots"></span></b></div>`;
   return h;
@@ -1051,7 +1051,7 @@ function render(){
     if(ph!==pv.ph||k!==pv.k){
       if(ph==='pick'){sfx.turn();if(V.mine)banner('ה'+V.crs[V.mine[0]].parts[V.mine[1]].label+'!','מה זה יהיה?')}
       else if(ph==='draw'&&V.set.mode==='free'){sfx.pop();if(V.mine)banner('ציירו!',V.crs[V.mine[0]].parts[V.mine[1]].word)}
-      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(p.imp){sfx.twist();if(V.set.mode==='imp')banner('משימה סודית! 🎭',V.task);else banner('את/ה המתחזה! 🤫','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
+      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(V.set.mode==='imp'){banner('המשימה שלך 🎭',myTask(p))}else if(p.imp){sfx.twist();banner('את/ה המתחזה! 🤫','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
       else if(ph==='reveal'){sfx.drum(18);setTimeout(()=>{sfx.win();confetti(70)},1650)}
       else if(ph==='guess'){sfx.poll();banner('מה ציירו?')}
       else if(ph==='vote'){sfx.poll();banner(V.set.mode!=='free'?'מי המתחזה?':'מה הכי מצחיק?')}
