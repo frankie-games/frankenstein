@@ -302,6 +302,11 @@ html .lab h1.st::before{display:none}
 .st .strand{position:absolute;left:.7em;right:.7em;top:-.02em;height:.12em;pointer-events:none;overflow:visible}
 .st .strand .s2{stroke:rgba(255,255,255,.28)}
 .st .fl .thr{width:1.4px!important;margin-left:-.7px!important;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.85) 30%,rgba(255,255,255,.85))!important;box-shadow:0 0 3px rgba(220,255,200,.5)!important;rotate:calc(var(--r) * -1);transform-origin:50% 100%;border-radius:1px}
+.mode{position:relative}
+.mode .hot{position:absolute;top:-15px;left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;white-space:nowrap;background:linear-gradient(180deg,#ff8a3d,#ff4f3a);color:#fff;font-weight:800;font-size:13px;padding:3px 11px 3px 9px;border:2.5px solid var(--ink);border-radius:99px;box-shadow:0 3px 0 var(--ink),0 0 14px rgba(255,120,50,.6);z-index:2}
+.mode .hot svg{width:15px;height:19px;margin-top:-4px;transform-origin:50% 100%;animation:flame .5s ease-in-out infinite alternate}
+@keyframes flame{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.92,1.1) rotate(4deg)}}
+.modes{padding-top:8px}
 /* lab theme for all screens */
 html{--lime:#a8f25c;--lime2:#6fd14a;--labg:linear-gradient(180deg,#e2ff9c,#a8f25c 55%,#7fdc4f)}
 html .htitle{font-family:'Secular One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,38px);line-height:1.15;color:#c9ff7e;text-shadow:0 2px 0 #2d7322,0 4px 0 var(--ink),0 0 20px rgba(170,255,90,.35);margin:2px 0 12px}
@@ -1050,7 +1055,7 @@ function lobby(){
   </div>
   <h2 class="htitle">מי מחובר? (${on.length})</h2>
   <div class="bigpl">${on.map(p=>`<div class="bp${ui.known.has(p.id)?'':' nw'}">${ch(p.av,96,ui.known.has(p.id)?'jump':'pop')}<b>${esc(p.name)}</b>${p.id==='host'?'<small>פתח את החדר</small>':p.id===V.me?'<small>זה את/ה</small>':''}</div>`).join('')}</div>
-  <div class="modes">${[['free','','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}><span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="modes">${[['free','','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}>${k==='imp'?'<span class="hot"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C12 7 18 9 18 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5 0-4-1-7 1-12z" fill="#ffb01f" stroke="#1b1433" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-3 0-5z" fill="#fff36b"/></svg>הכי נפוץ</span>':''}<span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
   ${isHost?`<button class="btn pri huge" id="start" ${on.length<mn?'disabled':''}>${on.length<mn?`מחכים לחברים… (צריך ${mn} לפחות)`:'מתחילים! '}</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים ש${esc((V.players.find(p=>p.id==='host')||{}).name||'המארח')} יתחיל<span class="dots"></span></b></div>`}`;
 }
 const rlabel=()=>`סבב ${V.round+1} מתוך ${V.set.rounds}${V.bonus?' · בונוס!':''}`;
