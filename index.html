@@ -986,9 +986,9 @@ function drawScreen(){
   if(V.set.mode!=='imp')return drawScreenF();
   if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסבב הבא גם אתם מציירים, ובינתיים תוכלו להצביע.</div></div></div><div id="status" class="status"></div>`;
   const [ci,pi]=V.mine,p=V.crs[ci].parts[pi];
-  const card=`<div class="card mission"><div class="lbl">🎭 המשימה שלך</div><div class="wd"><b style="font-size:clamp(22px,6vw,34px)">${esc(myTask(p))}</b></div><div class="lbl">⚠️ אחד מכם קיבל משימה קצת שונה משל כולם, ואולי הוא בכלל לא יודע. תסתכלו בציורים למטה ונסו לגלות מי!</div></div>`;
+  const card=`<div class="card mission"><div class="lbl">🎭 המשימה שלך</div><div class="wd"><b style="font-size:clamp(22px,6vw,34px)">${esc(myTask(p))}</b></div><div class="lbl">⚠️ אחד מכם קיבל משימה קצת שונה משל כולם, ואולי הוא בכלל לא יודע. בסוף תראו את כל הציורים ותנחשו מי!</div></div>`;
   return `<h2 class="htitle">${rlabel()}</h2>${card}
-  <div class="peekrow">${gridC(ci,(q,qi,cvs)=>qi===pi?'':`<figure class="dcell sm">${cvs}<b>${nm(q.pid)}</b></figure>`)}</div>
+  
   ${timer()}
   <div class="cvwrap"><canvas id="cv" aria-label="לוח הציור שלך"></canvas></div>
   <div id="tools" class="tools"></div>
