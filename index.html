@@ -588,6 +588,8 @@ const CURSES=[
  {k:'rush',t:'רק 15 שניות',d:'אחרי 15 שניות היד שלכם נעצרת.'}
 ];
 const EVENTS={time:{t:'הארכת זמן!',d:'כולם מקבלים עוד 15 שניות'},mask:{t:'מסכה!',d:'8 שניות בלי לראות את הציור שלכם'},storm:{t:'סערה!',d:'הציור נעלם לכמה שניות'}};
+const PM=m=>m==='free'||m==='body';
+const BL=n=>LABELS[n]||['כובע','ראש','צוואר','ידיים','גוף','זנב','רגליים','נעליים'].slice(0,n).concat(Array.from({length:Math.max(0,n-8)},(_,i)=>'חלק '+(i+9)));
 const CUR=k=>CURSES.find(c=>c.k===k)||{t:'',d:''};
 const LABELS={1:['כל היצור'],2:['ראש','גוף ורגליים'],3:['ראש','גוף','רגליים'],4:['כובע','ראש','גוף','רגליים'],5:['כובע','ראש','גוף','רגליים','נעליים']};
 const PAL=['#17110d','#ff4f3a','#ff9f1c','#ffd23f','#13a35a','#2f7bff','#a77bff','#ff7ac6','#9b6b43','#9aa0a6','#ffffff'];
@@ -729,7 +731,7 @@ function onMsg(pid,m,c){
   const p=pl(pid);if(!p)return;
   if(m.t==='d')return onDraw(pid,m);
   if(m.t==='words'&&(H.phase==='lobby'||H.phase==='end'))p.words=cleanWords(m.list);
-  else if(m.t==='set'&&pid==='host'&&H.phase==='lobby'){const s=H.set;if(['imp','free','line'].includes(m.mode))s.mode=m.mode;if([45,60,90].includes(m.time))s.time=m.time}
+  else if(m.t==='set'&&pid==='host'&&H.phase==='lobby'){const s=H.set;if(['imp','free','line','body'].includes(m.mode))s.mode=m.mode;if([45,60,90].includes(m.time))s.time=m.time}
   else if(m.t==='start'&&pid==='host'&&(H.phase==='lobby'||H.phase==='end')&&online().length>=(H.set.mode==='free'?2:3))startGame();
   else if(m.t==='lobby'&&pid==='host'&&H.phase==='end')H.phase='lobby';
   else if(m.t==='next'&&pid==='host'&&H.phase==='results')nextRound();
@@ -770,11 +772,13 @@ function startRound(){
   const own=H.players.filter(p=>!imps.includes(p.id)).flatMap(p=>p.words.map(w=>({w,by:p.id}))).filter(x=>!H.used.has(x.w));
   let W,by=null,cat;
   let task='';
-  if(H.set.mode==='imp'){const l=MISSIONS.filter(m=>!H.used.has(m[0])&&!H.used.has(m[1]));const m=rnd(l.length?l:MISSIONS);const sw=Math.random()<.5;W=sw?m[1]:m[0];task='צייר/י '+(sw?m[0]:m[1]);cat=''}
+  if(H.set.mode==='body'){cat=rnd(['חיות','דמויות']);const l=CATS[cat].filter(w=>!H.used.has(w));W=l.length?rnd(l):rnd(CATS[cat]);const o=CATS[cat].filter(w=>w!==W&&!H.used.has(w));const W2=rnd(o.length?o:CATS[cat].filter(w=>w!==W));H.used.add(W2);task='צייר/י '+W2}
+  else if(H.set.mode==='imp'){const l=MISSIONS.filter(m=>!H.used.has(m[0])&&!H.used.has(m[1]));const m=rnd(l.length?l:MISSIONS);const sw=Math.random()<.5;W=sw?m[1]:m[0];task='צייר/י '+(sw?m[0]:m[1]);cat=''}
   else if(own.length&&Math.random()<.4){const x=rnd(own);W=x.w;by=x.by;cat='מילה של אחד החברים'}
   else{cat=rnd(Object.keys(CATS));const l=CATS[cat].filter(w=>!H.used.has(w));W=l.length?rnd(l):rnd(CATS[cat])}
   H.used.add(W);H.word=W;H.wby=by;H.cat=cat;H.task=task;
-  H.crs=groups.map((g,gi)=>({imp:imps[gi],strokes:[],parts:g.map((pid,i)=>({pid,label:'ציור',word:W,imp:pid===imps[gi]}))}));
+  const body=H.set.mode==='body',W2=body?task.replace('צייר/י ',''):'';
+  H.crs=groups.map((g,gi)=>({imp:imps[gi],strokes:[],parts:g.map((pid,i)=>({pid,label:body?BL(g.length)[i]:'ציור',word:body&&pid===imps[gi]?W2:W,imp:pid===imps[gi]}))}));
   H.votes={};H.done=new Set();H.res=null;
   H.phase='draw';H.dur=H.set.time*1000;H.dl=Date.now()+H.dur;
   if(H.set.mode==='line'){H.crs[0].parts.forEach((p,i)=>p.col=LCOL[i%LCOL.length]);H.order=[...ids,...ids];H.turn=0;H.tdrew=false;H.dur=TURN;H.dl=Date.now()+TURN}
@@ -840,9 +844,10 @@ function toResults(){
   const voters=H.crs.map(()=>[]);
   for(const [vid,key] of Object.entries(H.votes)){const [ci,pi]=key.split('-').map(Number);const p=H.crs[ci]&&H.crs[ci].parts[pi];if(!p)continue;p.votes++;voters[ci].push([vid,p.pid])}
   const caught=H.crs.map((c,ci)=>{const ip=c.parts.find(p=>p.imp);const ok=ip.votes>0&&c.parts.every(p=>p===ip||p.votes<ip.votes);
-    const tk=H.set.mode==='imp';if(ok){for(const [vid,t] of voters[ci])if(t===c.imp)add(vid,tk?2:1)}else add(c.imp,tk?3:2);return ok});
+    const tk=H.set.mode==='imp'||H.set.mode==='body';if(ok){for(const [vid,t] of voters[ci])if(t===c.imp)add(vid,tk?2:1)}else add(c.imp,tk?3:2);return ok});
   H.res={gain,caught,word:H.word,cat:H.cat,wby:H.wby,task:H.task||''};
-  if(H.set.mode==='line')H.gallery.push({name:H.word,n:1,u:.75,s:H.crs[0].strokes,parts:H.crs[0].parts.map(p=>({label:'',word:p.imp?'':'',who:(pl(p.pid)||{}).name||''}))});
+  if(H.set.mode==='body')H.crs.forEach(c=>H.gallery.push({name:H.word,n:c.parts.length,s:c.strokes,parts:c.parts.map(p=>({label:p.label,word:p.word,who:(pl(p.pid)||{}).name||''}))}));
+  else if(H.set.mode==='line')H.gallery.push({name:H.word,n:1,u:.75,s:H.crs[0].strokes,parts:H.crs[0].parts.map(p=>({label:'',word:p.imp?'':'',who:(pl(p.pid)||{}).name||''}))});
   else H.crs.forEach(c=>c.parts.forEach((p,pi)=>{const who=(pl(p.pid)||{}).name||'';H.gallery.push({name:p.imp?''+H.word:H.word,n:1,u:.75,s:c.strokes.filter(x=>x.pi===pi).map(x=>({c:x.c,w:x.w,pi:0,p:x.p.map(q=>[q[0],q[1]-pi])})),parts:[{label:'',word:p.imp?(H.task||'משימה סודית'):'ציור',who}]})}));
   H.phase='results';H.dur=60000;H.dl=Date.now()+H.dur;
 }
@@ -867,9 +872,9 @@ function viewFor(pid){
     players:H.players.map(p=>({id:p.id,name:p.name,av:p.av,on:p.on,score:p.score,wc:p.words.length,done:H.done.has(p.id)})),
     mine:none?null:at,
     cat:none?'':H.cat,
-    task:H.set.mode==='imp'&&!none&&(ph==='results'||(at&&H.crs[at[0]]&&H.crs[at[0]].parts[at[1]].imp))?H.task:'',
+    task:H.set.mode==='body'&&ph==='results'?H.task:H.set.mode==='imp'&&!none&&(ph==='results'||(at&&H.crs[at[0]]&&H.crs[at[0]].parts[at[1]].imp))?H.task:'',
     turn:H.set.mode==='line'&&ph==='draw'&&H.order?{pid:H.order[H.turn],n:H.turn,of:H.order.length}:null,
-    crs:none?[]:H.crs.map((c,ci)=>({name:H.set.mode!=='free'?(ph==='results'?H.word:''):(open?c.parts.map(p=>p.word).join('־'):''),parts:c.parts.map((p,pi)=>{const own=!!at&&at[0]===ci&&at[1]===pi;return {pid:p.pid,label:p.label,sug:ph==='pick'&&own&&p.sug?p.sug.map(x=>x.w):null,col:p.col||null,by:H.set.mode==='free'&&open?p.by:null,word:H.set.mode==='free'?(own||open?p.word:''):(ph==='results'||(own&&(!p.imp||H.set.mode==='imp'))||(!at&&ph!=='draw')?p.word:''),imp:H.set.mode!=='free'&&(ph==='results'||(own&&H.set.mode!=='imp'))?!!p.imp:false,votes:ph==='results'?p.votes||0:0}})})),
+    crs:none?[]:H.crs.map((c,ci)=>({name:H.set.mode!=='free'?(ph==='results'?H.word:''):(open?c.parts.map(p=>p.word).join('־'):''),parts:c.parts.map((p,pi)=>{const own=!!at&&at[0]===ci&&at[1]===pi;return {pid:p.pid,label:p.label,sug:ph==='pick'&&own&&p.sug?p.sug.map(x=>x.w):null,col:p.col||null,by:H.set.mode==='free'&&open?p.by:null,word:H.set.mode==='free'?(own||open?p.word:''):(ph==='results'||(own&&(!p.imp||H.set.mode==='imp'||H.set.mode==='body'))||(!at&&ph!=='draw')?p.word:''),imp:H.set.mode!=='free'&&(ph==='results'||(own&&H.set.mode!=='imp'&&H.set.mode!=='body'))?!!p.imp:false,votes:ph==='results'?p.votes||0:0}})})),
     sent:ph==='vote'?pid in H.votes:ph==='pick'?H.done.has(pid):false,
     res:ph==='results'?H.res:null};
 }
@@ -881,7 +886,7 @@ function broadcast(){
 // ---------- canvas ----------
 let cv=null,ctx=null,geo=null,drawing=null,locked=false,paintQ=0,pend=[],flushT=0;
 const r4=v=>Math.round(v*10000)/10000;
-const UN=()=>V&&V.set&&V.set.mode!=='free'?.75:.5;
+const UN=()=>V&&V.set&&!PM(V.set.mode)?.75:.5;
 function applyD(m){
   if(m.k&&ui.stKey&&m.k!==ui.stKey)return;
   const S=STK[m.ci]||(STK[m.ci]=[]);
@@ -927,7 +932,7 @@ function paintDraw(){
   const {ci,pi,n,y0,y1,curse}=geo,c=ctx;
   c.fillStyle='#fff';c.fillRect(0,0,cv.width,cv.height);
   const parts=V.crs[ci].parts;
-  if(V.set.mode!=='free'){for(const s of STK[ci]||[])if(s.pi===pi)paintStroke(c,s,y0,600,.75);return}
+  if(!PM(V.set.mode)){for(const s of STK[ci]||[])if(s.pi===pi)paintStroke(c,s,y0,600,.75);return}
   ghost(c,parts.map(p=>p.label),y0);
   const evOn=Date.now()<ui.evUntil,storm=evOn&&ui.evK==='storm',mask=evOn&&ui.evK==='mask';
   if(!storm)for(const s of STK[ci]||[]){if((curse==='blind'||mask)&&s.pi===pi)continue;paintStroke(c,s,y0,600)}
@@ -961,7 +966,7 @@ function local(m){m.ci=geo.ci;m.pi=geo.pi;applyD(m);send(Object.assign({t:'d'},m
 function flush(){flushT=0;if(pend.length){send({t:'d',o:'sp',p:pend});pend=[]}}
 function setupDraw(){
   const ci=V.mine[0],pi=V.set.mode==='line'?0:V.mine[1],n=V.crs[ci].parts.length,curse=V.crs[ci].parts[pi].curse;
-  const solo=V.set.mode!=='free',y0=solo?pi:pi-(pi>0?PEEK:0),y1=solo?pi+1:pi+1+(pi<n-1?PEEK:0);
+  const solo=!PM(V.set.mode),y0=solo?pi:pi-(pi>0?PEEK:0),y1=solo?pi+1:pi+1+(pi<n-1?PEEK:0);
   cv=$('cv');cv.width=600;cv.height=solo?450:Math.round((y1-y0)*300);ctx=cv.getContext('2d');
   geo={ci,pi,n,y0,y1,curse,t0:Date.now()};locked=false;drawing=null;cv.style.transform='';cv.style.transition='transform .8s cubic-bezier(.5,1.6,.4,1)';
   const g0=geo;
@@ -1039,6 +1044,7 @@ function home(){
     <li>כל סבב, כולם מציירים ביחד <b>יצור אחד</b>. כל אחד מצייר חלק אחר: ראש, גוף, רגליים…</li>
     <li><b>חופשי:</b> כל אחד בוחר בסוד מה החלק שלו יהיה. בסוף מצביעים על החלק הכי מצחיק.</li>
     <li><b>קו אחד:</b> כולם מציירים על אותו דף, וכל אחד בתורו מוסיף קו אחד בצבע שלו. המתחזה לא יודע את המילה. בסוף מצביעים מי הוסיף את הקווים המוזרים.</li>
+    <li><b>מתחזה בחלקים:</b> כולם מציירים ביחד יצור אחד, וכל אחד מצייר חלק אחר: ראש, גוף, רגליים… שחקן אחד מקבל יצור אחר ולא יודע את זה. בסוף רואים את היצור ומצביעים מי צייר משהו שלא מתאים.</li>
     <li><b>המשימה הסודית:</b> כולם מקבלים משימה, למשל "צייר/י רובוט שרוכב על סקייטבורד". שחקן אחד מקבל משימה קצת שונה, למשל "צייר/י רובוט עם פרח על הראש", והוא לא יודע שהיא שונה! בסוף מצביעים למי הייתה המשימה השונה. מי שזיהה מקבל 2 נקודות, ואם המתחזה ברח הוא מקבל 3.</li>
   </ol></div>
   <footer>הכינוי, הדמות והמילים נשמרים רק אצלכם בטלפון. הציורים לא נשמרים בשום שרת.</footer>`;
@@ -1055,7 +1061,7 @@ function lobby(){
   </div>
   <h2 class="htitle">מי מחובר? (${on.length})</h2>
   <div class="bigpl">${on.map(p=>`<div class="bp${ui.known.has(p.id)?'':' nw'}">${ch(p.av,96,ui.known.has(p.id)?'jump':'pop')}<b>${esc(p.name)}</b>${p.id==='host'?'<small>פתח את החדר</small>':p.id===V.me?'<small>זה את/ה</small>':''}</div>`).join('')}</div>
-  <div class="modes">${[['free','','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}>${k==='imp'?'<span class="hot"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C12 7 18 9 18 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5 0-4-1-7 1-12z" fill="#ffb01f" stroke="#1b1433" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-3 0-5z" fill="#fff36b"/></svg>הכי נפוץ</span>':''}<span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  <div class="modes">${[['free','','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['body','','מתחזה בחלקים','כל אחד מצייר חלק של אותו יצור, ולאחד יש יצור אחר (3+)'],['line','','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}>${k==='imp'?'<span class="hot"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M10 1C12 7 18 9 18 16a8 8 0 0 1-16 0c0-4 2-6 4-8 0 3 1 5 3 5 0-4-1-7 1-12z" fill="#ffb01f" stroke="#1b1433" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 12c1 3 4 4 4 7a4 4 0 0 1-8 0c0-2 1-3 2-4 0 1 1 2 2 2 0-2-1-3 0-5z" fill="#fff36b"/></svg>הכי נפוץ</span>':''}<span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
   ${isHost?`<button class="btn pri huge" id="start" ${on.length<mn?'disabled':''}>${on.length<mn?`מחכים לחברים… (צריך ${mn} לפחות)`:'מתחילים! '}</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים ש${esc((V.players.find(p=>p.id==='host')||{}).name||'המארח')} יתחיל<span class="dots"></span></b></div>`}`;
 }
 const rlabel=()=>`סבב ${V.round+1} מתוך ${V.set.rounds}${V.bonus?' · בונוס!':''}`;
@@ -1086,6 +1092,7 @@ function voteScreenL(){
 const myTask=p=>V.task||'צייר/י '+p.word;
 function drawScreen(){
   if(V.set.mode==='line')return drawScreenL();
+  if(V.set.mode==='body')return drawScreenB();
   if(V.set.mode!=='imp')return drawScreenF();
   if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסבב הבא גם אתם מציירים, ובינתיים תוכלו להצביע.</div></div></div><div id="status" class="status"></div>`;
   const [ci,pi]=V.mine,p=V.crs[ci].parts[pi];
@@ -1097,6 +1104,25 @@ function drawScreen(){
   <div id="tools" class="tools"></div>
   <button class="btn pri dbtn" id="done">סיימתי!</button>
   <div id="status" class="status"></div>`;
+}
+function drawScreenB(){
+  if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסבב הבא גם אתם מציירים, ובינתיים תוכלו להצביע.</div></div></div><div id="status" class="status"></div>`;
+  const [ci,pi]=V.mine,p=V.crs[ci].parts[pi];
+  return `<h2 class="htitle">${rlabel()}</h2>
+  <div class="card mission"><div class="lbl">את/ה מצייר/ת את ה<b>${esc(p.label)}</b> של</div>
+    <div class="wd"><b style="font-size:clamp(24px,6.5vw,36px)">${esc(p.word)}</b></div>
+    <div class="lbl">כל אחד מצייר חלק אחר של אותו יצור. לאחד מכם יש יצור אחר, ואולי הוא בכלל לא יודע!</div></div>
+  ${timer()}
+  <div class="cvwrap"><canvas id="cv" aria-label="לוח ציור: ה${esc(p.label)}"></canvas></div>
+  <div id="tools" class="tools"></div>
+  <button class="btn pri dbtn" id="done">סיימתי!</button>
+  <div id="status" class="status"></div>`;
+}
+function voteScreenB(){
+  const big=fullC(0);
+  if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${big}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
+  const cr=V.crs[0];
+  return `<h2 class="htitle">מי צייר יצור אחר?</h2>${timer()}${big}<div class="card"><div class="vparts">${cr.parts.map((p,pi)=>{const own=V.mine&&V.mine[1]===pi;return `<button class="chip vp" data-vp="0-${pi}" aria-pressed="false" ${own?'disabled':''}>${avOf(p.pid,30)}<span style="flex:1">${nm(p.pid)}${own?' (את/ה)':''}</span><small>ה${esc(p.label)}</small></button>`}).join('')}</div></div><button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
 }
 function drawScreenF(){
   if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסיבוב הבא גם אתם מציירים, ובינתיים תוכלו לנחש.</div></div></div><div id="status" class="status"></div>`;
@@ -1115,6 +1141,7 @@ function revealScreen(){if(V.set.mode==='imp')return `<h2 class="htitle">הנה 
 function guessScreen(){return ''}
 function voteScreen(){
   if(V.set.mode==='line')return voteScreenL();
+  if(V.set.mode==='body')return voteScreenB();
   if(V.set.mode!=='imp')return voteScreenF();
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${V.crs.map((c,ci)=>fullC(ci)).join('')}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
   let h=`<h2 class="htitle">למי הייתה משימה שונה? </h2>${timer()}`;
@@ -1127,12 +1154,13 @@ function resultsScreen(){
   V.crs.forEach((c,ci)=>{
     const ip=c.parts.find(p=>p.imp),ok=r.caught[ci];
     h+=`<div class="card reveal-imp ${ok?'ok':'no'}">${avOf(ip.pid,80,ok?'':'jump')}<div><div class="mute small">${r.task?'המשימה השונה הייתה אצל':'המתחזה היה'}</div><b>${nm(ip.pid)}</b><div>${ok?'נתפס!':'ברח לכם!'}</div>${r.task?`<div style="margin-top:6px">המשימה שלו: <b style="font-size:20px;display:inline">${esc(r.task)}</b></div><div class="mute small">כל השאר: צייר/י ${esc(r.word)}</div>`:''}</div></div>`;
+    if(V.set.mode==='body'){h+=fullC(ci)+`<div class="card"><table class="ptab">${c.parts.map(q=>`<tr${q.imp?' class="top"':''}><td>${avOf(q.pid,32)}</td><td><div class="w">${nm(q.pid)}</div><small>ה${esc(q.label)}: ${esc(q.word)}</small></td><td style="text-align:left;font-weight:700;white-space:nowrap">${q.votes?(q.votes===1?'קול אחד':q.votes+' קולות'):''}</td></tr>`).join('')}</table></div>`;return}
     if(V.set.mode==='line'){h+=`<div class="cvwrap"><canvas data-one="0-0" style="width:100%;display:block"></canvas></div><div class="card"><table class="ptab">${c.parts.map(q=>`<tr${q.imp?' class="top"':''}><td><i class="sw0" style="background:${q.col}"></i></td><td>${avOf(q.pid,32)}</td><td><div class="w">${nm(q.pid)}${q.imp?' ':''}</div></td><td style="text-align:left;font-weight:700;white-space:nowrap">${q.votes?''+q.votes:''}</td></tr>`).join('')}</table></div>`;return}
     h+=gridC(ci,(q,qi,cvs)=>`<figure class="dcell${q.imp?' isimp':''}">${cvs}<b>${nm(q.pid)}${q.imp?' ':''}</b><small>${q.votes?''+(q.votes===1?'קול אחד':q.votes+' קולות'):'&nbsp;'}</small></figure>`);
   });
   const b=V.players.slice().sort((a,c)=>c.score-a.score);
   h+=`<div class="card board">${b.map((p,i)=>`<div class="pl"><span class="n">${i+1}</span>${ch(p.av,36)}${esc(p.name)}${r.gain[p.id]?` <small style="color:var(--g)">+${r.gain[p.id]}</small>`:''}<b>${p.score}</b></div>`).join('')}</div>
-  <p class="mute small" style="color:#fff;text-align:center">${V.set.mode==='imp'?'זיהיתם את המשימה השונה? כל מי שהצביע נכון +2. אם לא, המתחזה מקבל +3.':'תפסתם את המתחזה? כל מי שהצביע עליו +1. הוא ברח? הוא מקבל +2.'}</p>`;
+  <p class="mute small" style="color:#fff;text-align:center">${V.set.mode==='imp'||V.set.mode==='body'?'זיהיתם את המשימה השונה? כל מי שהצביע נכון +2. אם לא, המתחזה מקבל +3.':'תפסתם את המתחזה? כל מי שהצביע עליו +1. הוא ברח? הוא מקבל +2.'}</p>`;
   const last=V.round+1>=V.set.rounds;
   h+=isHost?`<button class="btn pri" id="next" style="width:100%">${last?'לסיכום המשחק':'לסבב הבא'}</button>${timer()}`:`<div class="card wait">${ch(me.av,50)}<b>מחכים שהמארח ימשיך<span class="dots"></span></b></div>`;
   return h;
@@ -1210,7 +1238,7 @@ function render(){
     if(ph!==pv.ph||k!==pv.k){
       if(ph==='pick'){sfx.turn();if(V.mine)banner('ה'+V.crs[V.mine[0]].parts[V.mine[1]].label+'!','מה זה יהיה?')}
       else if(ph==='draw'&&V.set.mode==='free'){sfx.pop();if(V.mine)banner('ציירו!',V.crs[V.mine[0]].parts[V.mine[1]].word)}
-      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(V.set.mode==='imp'){banner('המשימה שלך ',myTask(p))}else if(p.imp){sfx.twist();banner('את/ה המתחזה! ','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
+      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(V.set.mode==='imp'){banner('המשימה שלך ',myTask(p))}else if(V.set.mode==='body'){banner('ה'+p.label+' של',p.word)}else if(p.imp){sfx.twist();banner('את/ה המתחזה! ','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
       else if(ph==='reveal'){sfx.drum(18);setTimeout(()=>{sfx.win();confetti(70)},1650)}
       else if(ph==='guess'){sfx.poll();banner('מה ציירו?')}
       else if(ph==='vote'){sfx.poll();banner(V.set.mode!=='free'?'מי המתחזה?':'מה הכי מצחיק?')}
