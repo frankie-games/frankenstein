@@ -203,6 +203,23 @@ html body{background:radial-gradient(ellipse 70% 45% at 50% -8%,rgba(150,255,110
 
 .lab .tag{margin:16px auto 0;max-width:520px}.lab .tag b{display:block;font-family:"Secular One",sans-serif;font-weight:400;font-size:clamp(24px,6vw,34px);line-height:1.15;color:#fff;text-shadow:0 3px 0 var(--ink)}.lab .tag span{display:block;font-size:clamp(17px,4.5vw,20px);font-weight:700;color:#eaff8a;margin-top:6px}
 @media(max-width:520px){.crew{padding:0 14px;gap:0}.crew .ch{width:44px!important;height:50px!important}.bed{margin:0 -3px}.bench{padding-top:34px}.coil{height:50px}.desk{height:34px;margin:0 14px}.desk i{width:30px;height:12px}.desk i:nth-child(2){width:46px}}
+/* lab theme for all screens */
+html{--lime:#a8f25c;--lime2:#6fd14a;--labg:linear-gradient(180deg,#e2ff9c,#a8f25c 55%,#7fdc4f)}
+html .htitle{font-family:'Secular One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,38px);line-height:1.15;color:#c9ff7e;text-shadow:0 2px 0 #2d7322,0 4px 0 var(--ink),0 0 20px rgba(170,255,90,.35);margin:2px 0 12px}
+html .btn.pri{background:var(--labg);box-shadow:0 5px 0 var(--ink),0 0 18px rgba(170,255,90,.25)}
+html .btn.pri:hover:not([disabled]){filter:brightness(1.05);box-shadow:0 5px 0 var(--ink),0 0 26px rgba(190,255,100,.5)}
+html .card{box-shadow:0 6px 0 var(--ink),inset 0 5px 0 rgba(168,242,92,.55)}
+html .card.imp{box-shadow:0 6px 0 var(--ink),inset 0 5px 0 rgba(168,242,92,.8)}
+html .time{height:18px;background:#1c1238;border:3px solid var(--ink);box-shadow:inset 0 2px 6px rgba(0,0,0,.5)}
+html .time i{background:repeating-linear-gradient(115deg,rgba(255,255,255,.22) 0 6px,transparent 6px 14px),var(--labg);box-shadow:0 0 12px rgba(170,255,90,.6);border-radius:99px}
+html .code{background:#13251a;color:#b8ff6c;text-shadow:0 0 12px rgba(150,255,80,.75);box-shadow:inset 0 0 22px rgba(120,255,80,.18),0 5px 0 var(--ink)}
+html .mode[aria-pressed=true]{background:var(--labg);box-shadow:0 4px 0 var(--ink),0 0 18px rgba(170,255,90,.35)}
+html button.dcell[aria-pressed=true],html .chip[aria-pressed=true]{background:var(--labg)}
+html .board .pl:first-child{background:var(--labg)}
+html .ptab tr.top td{background:#eaffd2}
+html .pod .st{background:var(--labg)}
+html .bp{box-shadow:0 5px 0 var(--ink),inset 0 5px 0 rgba(168,242,92,.55)}
+html .mission .wd b{color:#1f5a17}
 @media(prefers-reduced-motion:reduce){.st .fl,.bed,.flask,.st .fp,.arc path,.coil::before{animation:none}.arc path{opacity:0}}
 main{max-width:720px}
 .logo h1{font-size:clamp(38px,12.5vw,84px);white-space:nowrap}
