@@ -258,7 +258,7 @@ html .roomc .code{font-size:clamp(66px,22vw,118px);padding:10px 0;animation:code
 #copy.okp{animation:okp .5s}
 @keyframes okp{30%{transform:scale(1.08)}}
 .bp.nw{animation:pin .8s cubic-bezier(.25,1.5,.5,1) both}
-.bp.nw::after{content:"⚡ הצטרף!";position:absolute;top:-12px;left:50%;translate:-50% 0;background:#c9ff7e;border:2.5px solid var(--ink);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap;animation:tagout 2.4s forwards}
+.bp.nw::after{content:"הצטרף!";position:absolute;top:-12px;left:50%;translate:-50% 0;background:#c9ff7e;border:2.5px solid var(--ink);border-radius:99px;padding:1px 10px;font-size:13px;font-weight:800;white-space:nowrap;animation:tagout 2.4s forwards}
 .bp{position:relative}
 @keyframes pin{0%{transform:translateY(40px) scale(.6) rotate(-8deg);opacity:0}60%{transform:translateY(-10px) scale(1.06) rotate(3deg);opacity:1;box-shadow:0 5px 0 var(--ink),0 0 30px #b6ff6a}100%{transform:none}}
 @keyframes tagout{0%,70%{opacity:1}100%{opacity:0}}
@@ -272,6 +272,28 @@ html .roomc .code{font-size:clamp(66px,22vw,118px);padding:10px 0;animation:code
 @keyframes zapt{0%{transform:scale(.3) rotate(-10deg);opacity:0}30%{transform:scale(1.15) rotate(3deg);opacity:1}45%{transform:scale(1)}85%{opacity:1}100%{transform:scale(1.4);opacity:0}}
 @media(max-width:520px){.join .maker{flex-direction:column;gap:10px}.join .big{order:-1}.join .big .ch{width:150px!important;height:168px!important}.join .arrs{gap:8px}.join .arr span{width:46px;font-size:13px}.join .ar{width:36px;height:36px;font-size:20px}.crew .ch{width:52px!important;height:58px!important}}
 @media(prefers-reduced-motion:reduce){.join #create,html .roomc .code,.bp.nw,.zapin,.zapin *{animation:none!important}.zapin{display:none}}
+/* hanging web letters */
+html .lab h1.st{padding-top:.62em;position:relative}
+html .lab h1.st::before{content:"";position:absolute;left:4%;right:4%;top:.04em;height:.14em;background:repeating-linear-gradient(90deg,transparent 0 .3em,rgba(255,255,255,.35) .3em calc(.3em + 2px)),linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)) 0 50%/100% 2px no-repeat;border-radius:50%;pointer-events:none}
+.st .fp.web .fl{margin:0 .045em}
+.st .fp.web{transform:none!important;align-items:flex-start;filter:none;animation:none;padding-bottom:.3em}
+.st .fp.web .fl::after{animation:zapf 6s infinite}
+@keyframes zapf{0%,86%,100%{filter:drop-shadow(0 -1px 0 rgba(255,255,255,.5))}88%,92%{filter:drop-shadow(0 0 8px #eaff5a) brightness(1.3)}}
+.st .fp.web .fl{translate:0 var(--y);transform-origin:50% calc(-.6em - var(--y));animation:jolt 6s infinite,sway calc(3.2s + var(--i) * .23s) ease-in-out infinite alternate;animation-delay:calc(var(--i) * .05s),calc(var(--i) * -.4s)}
+.st .fl::before{display:none}
+.st .fl .thr{position:absolute;left:50%;bottom:calc(100% - .2em);width:2px;margin-left:-1px;height:calc(.8em + var(--y));background:linear-gradient(rgba(255,255,255,.9),rgba(255,255,255,.55));box-shadow:0 0 4px rgba(255,255,255,.6);z-index:-1}
+.st .fl .spd{position:absolute;z-index:4;left:50%;top:.06em;width:.42em;height:.29em;margin-left:-.21em;rotate:calc(var(--r) * -1)}
+.st .fl .spd svg{width:100%;height:100%;overflow:visible;display:block;animation:wiggle 1.8s ease-in-out infinite;animation-delay:calc(var(--i) * -.3s)}
+@keyframes sway{from{rotate:-2.5deg}to{rotate:2.5deg}}
+@keyframes wiggle{0%,100%{transform:none}50%{transform:translateY(-.02em) scaleX(1.06)}}
+@media(prefers-reduced-motion:reduce){.st .fp.web .fl,.st .fl .spd svg{animation:none}}
+html .lab h1.st::before{display:none}
+.st .cw{position:absolute;top:-.12em;left:-.05em;width:1.15em;height:1.15em;pointer-events:none;overflow:visible}
+.st .cw.r{left:auto;right:-.05em;scale:-1 1}
+.st .cw path,.st .strand path{fill:none;stroke:rgba(255,255,255,.62);stroke-width:1.3px;vector-effect:non-scaling-stroke;stroke-linecap:round;filter:drop-shadow(0 0 2px rgba(220,255,200,.45))}
+.st .strand{position:absolute;left:.7em;right:.7em;top:-.02em;height:.12em;pointer-events:none;overflow:visible}
+.st .strand .s2{stroke:rgba(255,255,255,.28)}
+.st .fl .thr{width:1.4px!important;margin-left:-.7px!important;background:linear-gradient(rgba(255,255,255,.3),rgba(255,255,255,.85) 30%,rgba(255,255,255,.85))!important;box-shadow:0 0 3px rgba(220,255,200,.5)!important;rotate:calc(var(--r) * -1);transform-origin:50% 100%;border-radius:1px}
 /* lab theme for all screens */
 html{--lime:#a8f25c;--lime2:#6fd14a;--labg:linear-gradient(180deg,#e2ff9c,#a8f25c 55%,#7fdc4f)}
 html .htitle{font-family:'Secular One',sans-serif;font-weight:400;font-size:clamp(26px,7vw,38px);line-height:1.15;color:#c9ff7e;text-shadow:0 2px 0 #2d7322,0 4px 0 var(--ink),0 0 20px rgba(170,255,90,.35);margin:2px 0 12px}
@@ -368,7 +390,7 @@ button.dcell{cursor:pointer;box-shadow:0 4px 0 var(--ink)}button.dcell[aria-pres
 .dcell.isimp{background:#ffe1e1;border-color:#e0342b}
 .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px;margin-bottom:14px}
 .mode{display:grid;justify-items:center;gap:4px;padding:14px 8px;border:3px solid var(--ink);border-radius:18px;background:#fff;cursor:pointer;font:inherit;color:var(--ink);text-align:center;box-shadow:0 4px 0 var(--ink)}
-.mode .mi{font-size:34px}.mode b{font-family:"Secular One",sans-serif;font-size:22px;font-weight:400}.mode small{font-size:13px;color:var(--mute)}
+.mode .mi{display:none;font-size:34px}.mode b{font-family:"Secular One",sans-serif;font-size:22px;font-weight:400}.mode small{font-size:13px;color:var(--mute)}
 .mode[aria-pressed=true]{background:var(--y);transform:translateY(-2px)}
 .mode:disabled{cursor:default}.mode:disabled:not([aria-pressed=true]){opacity:.5}
 .vparts{display:grid;gap:8px}
@@ -559,7 +581,7 @@ const CURSES=[
  {k:'swap',t:'צבע הפתעה',d:'אחרי 20 שניות נשאר לכם צבע אחד, ולא אתם בוחרים איזה.'},
  {k:'rush',t:'רק 15 שניות',d:'אחרי 15 שניות היד שלכם נעצרת.'}
 ];
-const EVENTS={time:{t:'⏳ הארכת זמן!',d:'כולם מקבלים עוד 15 שניות'},mask:{t:'🎭 מסכה!',d:'8 שניות בלי לראות את הציור שלכם'},storm:{t:'🌪️ סערה!',d:'הציור נעלם לכמה שניות'}};
+const EVENTS={time:{t:'הארכת זמן!',d:'כולם מקבלים עוד 15 שניות'},mask:{t:'מסכה!',d:'8 שניות בלי לראות את הציור שלכם'},storm:{t:'סערה!',d:'הציור נעלם לכמה שניות'}};
 const CUR=k=>CURSES.find(c=>c.k===k)||{t:'',d:''};
 const LABELS={1:['כל היצור'],2:['ראש','גוף ורגליים'],3:['ראש','גוף','רגליים'],4:['כובע','ראש','גוף','רגליים'],5:['כובע','ראש','גוף','רגליים','נעליים']};
 const PAL=['#17110d','#ff4f3a','#ff9f1c','#ffd23f','#13a35a','#2f7bff','#a77bff','#ff7ac6','#9b6b43','#9aa0a6','#ffffff'];
@@ -814,8 +836,8 @@ function toResults(){
   const caught=H.crs.map((c,ci)=>{const ip=c.parts.find(p=>p.imp);const ok=ip.votes>0&&c.parts.every(p=>p===ip||p.votes<ip.votes);
     const tk=H.set.mode==='imp';if(ok){for(const [vid,t] of voters[ci])if(t===c.imp)add(vid,tk?2:1)}else add(c.imp,tk?3:2);return ok});
   H.res={gain,caught,word:H.word,cat:H.cat,wby:H.wby,task:H.task||''};
-  if(H.set.mode==='line')H.gallery.push({name:H.word,n:1,u:.75,s:H.crs[0].strokes,parts:H.crs[0].parts.map(p=>({label:'',word:p.imp?'🤫':'🖍️',who:(pl(p.pid)||{}).name||''}))});
-  else H.crs.forEach(c=>c.parts.forEach((p,pi)=>{const who=(pl(p.pid)||{}).name||'';H.gallery.push({name:p.imp?'🎭 '+H.word:H.word,n:1,u:.75,s:c.strokes.filter(x=>x.pi===pi).map(x=>({c:x.c,w:x.w,pi:0,p:x.p.map(q=>[q[0],q[1]-pi])})),parts:[{label:'',word:p.imp?(H.task||'משימה סודית'):'ציור',who}]})}));
+  if(H.set.mode==='line')H.gallery.push({name:H.word,n:1,u:.75,s:H.crs[0].strokes,parts:H.crs[0].parts.map(p=>({label:'',word:p.imp?'':'',who:(pl(p.pid)||{}).name||''}))});
+  else H.crs.forEach(c=>c.parts.forEach((p,pi)=>{const who=(pl(p.pid)||{}).name||'';H.gallery.push({name:p.imp?''+H.word:H.word,n:1,u:.75,s:c.strokes.filter(x=>x.pi===pi).map(x=>({c:x.c,w:x.w,pi:0,p:x.p.map(q=>[q[0],q[1]-pi])})),parts:[{label:'',word:p.imp?(H.task||'משימה סודית'):'ציור',who}]})}));
   H.phase='results';H.dur=60000;H.dl=Date.now()+H.dur;
 }
 function toResultsF(){
@@ -903,13 +925,13 @@ function paintDraw(){
   ghost(c,parts.map(p=>p.label),y0);
   const evOn=Date.now()<ui.evUntil,storm=evOn&&ui.evK==='storm',mask=evOn&&ui.evK==='mask';
   if(!storm)for(const s of STK[ci]||[]){if((curse==='blind'||mask)&&s.pi===pi)continue;paintStroke(c,s,y0,600)}
-  if(storm||mask){c.fillStyle='#17110d';c.font='900 30px Rubik,sans-serif';c.textAlign='center';c.fillText(storm?'🌪️ סערה!':'🎭 מסכה!',300,(pi+.5-y0)*300+10)}
+  if(storm||mask){c.fillStyle='#17110d';c.font='900 30px Rubik,sans-serif';c.textAlign='center';c.fillText(storm?'סערה!':'מסכה!',300,(pi+.5-y0)*300+10)}
   if(drawing&&drawing.circ&&drawing.to){const a=drawing.circ,b=drawing.to,r=Math.hypot((b[0]-a[0])*600,(b[1]-a[1])*300);c.setLineDash([8,8]);c.strokeStyle='#17110d';c.lineWidth=2;c.beginPath();c.arc(a[0]*600,(a[1]-y0)*300,r,0,7);c.stroke();c.setLineDash([])}
   c.font='700 24px Rubik,sans-serif';c.textAlign='center';
   const band=(top,h,line,txt)=>{c.fillStyle='rgba(60,40,90,.22)';c.fillRect(0,top,600,h);c.setLineDash([10,8]);c.strokeStyle='#7c4dff';c.lineWidth=3;c.beginPath();c.moveTo(0,line);c.lineTo(600,line);c.stroke();c.setLineDash([]);c.fillStyle='#4b2a99';c.fillText(txt,300,top+h/2+8)};
-  if(pi>0)band(0,PEEK*300,PEEK*300,'כאן נגמר ה'+parts[pi-1].label+' של '+nameOf(parts[pi-1].pid)+' ⬇');
-  if(pi<n-1){const t=(pi+1-y0)*300;band(t,cv.height-t,t,'⬆ מכאן מתחיל ה'+parts[pi+1].label)}
-  if(curse==='blind'){c.fillStyle='rgba(23,17,13,.08)';c.fillRect(0,(pi-y0)*300,600,300);c.fillStyle='#17110d';c.font='900 26px Rubik,sans-serif';c.fillText('🙈 עיניים עצומות',300,(pi+.5-y0)*300+8)}
+  if(pi>0)band(0,PEEK*300,PEEK*300,'כאן נגמר ה'+parts[pi-1].label+' של '+nameOf(parts[pi-1].pid)+' ');
+  if(pi<n-1){const t=(pi+1-y0)*300;band(t,cv.height-t,t,'מכאן מתחיל ה'+parts[pi+1].label)}
+  if(curse==='blind'){c.fillStyle='rgba(23,17,13,.08)';c.fillRect(0,(pi-y0)*300,600,300);c.fillStyle='#17110d';c.font='900 26px Rubik,sans-serif';c.fillText('עיניים עצומות',300,(pi+.5-y0)*300+8)}
 }
 function paintFull(canvas,strokes,n,labels,u=.5){
   canvas.width=600;canvas.height=Math.round(600*u*n);const c=canvas.getContext('2d');
@@ -972,7 +994,7 @@ function setupDraw(){
 function drawTools(){
   const t=$('tools');if(!t||!geo)return;const k=geo.curse;
   const rushed=k==='rush'&&Date.now()>=geo.t0+15000;
-  t.innerHTML=(locked?'<div class="tnote">הקו היחיד שלכם נגמר! 😅</div>':rushed?'<div class="tnote">היד שלכם נעצרה! 😅</div>':'')+
+  t.innerHTML=(locked?'<div class="tnote">הקו היחיד שלכם נגמר! </div>':rushed?'<div class="tnote">היד שלכם נעצרה! </div>':'')+
     (k==='onecolor'||swapped()?`<div class="tnote">הצבע שלכם: <span class="sw" style="display:inline-block;vertical-align:middle;background:${tool.c}"></span></div>`:PAL.map(c=>`<button class="sw" style="background:${c}" data-col="${c}" aria-pressed="${tool.c===c}" aria-label="${c==='#ffffff'?'מחק':'צבע'}"></button>`).join(''))+
     (k==='fat'?'':SIZES.map(s=>`<button class="sz" data-size="${s}" aria-pressed="${tool.w===s}" aria-label="עובי ${s}"><i style="width:${Math.min(24,s)}px;height:${Math.min(24,s)}px"></i></button>`).join(''))+
     (k==='oneline'?'':`<button class="tb" id="undo">ביטול</button><button class="tb" id="clear">ניקוי</button>`);
@@ -992,13 +1014,16 @@ function wordsCard(extra=''){
     <form class="row" id="wform"><input id="win" maxlength="24" placeholder="מילה משלכם" autocomplete="off" aria-label="מילה משלכם"><button class="btn" type="submit">הוספה</button></form>
     <div class="words">${myWords.map((w,i)=>`<button class="chip" data-rmw="${i}" aria-label="להסיר את ${esc(w)}">${esc(w)} ×</button>`).join('')||'<span class="mute small">עוד אין מילים (עד 6)</span>'}</div></div>`;
 }
+const SPIDER='<svg viewBox="0 0 44 30"><g fill="none" stroke="#1b1433" stroke-width="1.9" stroke-linecap="round"><path d="M15 15 Q7 8 2 13M15 18 Q6 17 2 23M16 20 Q9 24 6 29M17 13 Q11 4 6 4"/><path d="M29 15 Q37 8 42 13M29 18 Q38 17 42 23M28 20 Q35 24 38 29M27 13 Q33 4 38 4"/></g><ellipse cx="22" cy="17" rx="9" ry="8.5" fill="var(--sc)" stroke="#1b1433" stroke-width="2.6"/><circle cx="18.5" cy="15.5" r="3.2" fill="#fff" stroke="#1b1433" stroke-width="1.4"/><circle cx="25.5" cy="15.5" r="3.2" fill="#fff" stroke="#1b1433" stroke-width="1.4"/><circle cx="19" cy="16.3" r="1.5" fill="#1b1433"/><circle cx="25" cy="16.3" r="1.5" fill="#1b1433"/><path d="M19.5 21 Q22 23 24.5 21" fill="none" stroke="#1b1433" stroke-width="1.5" stroke-linecap="round"/></svg>';
+function webLetters(){const L=[...'פרנקנשטיין!'],Y=[.04,.2,.08,.26,0,.16,.28,.06,.22,.1,.18],Rt=[-5,4,-3,5,-4,3,-5,4,-3,5,-7],C=['#9b6bff','#ff6fae','#5fd0ff','#ffb347','#7be04a','#ff7a6b','#c38bff','#4fe0c0','#ffd23f','#ff8fd0','#8fb0ff'];
+  return L.map((c,i)=>`<span class="fl" data-c="${c}" style="--r:${Rt[i]}deg;--i:${i};--y:${Y[i]}em;--sc:${C[i]}">${c}<i class="thr"></i><i class="spd">${SPIDER}</i></span>`).join('')}
 function home(){
-  return `<div class="motes" aria-hidden="true"></div><div class="logo lab"><div class="kick" dir="ltr">THE CRAZIEST DRAWING PARTY</div><h1 class="st" aria-label="פרנקנשטיין!"><span class="fb" aria-hidden="true"></span><span class="fp" aria-hidden="true"><span class="fl" data-c="פ" style="--r:-5deg;--i:0">פ</span><span class="fl" data-c="ר" style="--r:4deg;--i:1">ר</span><span class="fl" data-c="נ" style="--r:-3deg;--i:2">נ</span><span class="fl" data-c="ק" style="--r:5deg;--i:3">ק</span><span class="fl" data-c="נ" style="--r:-4deg;--i:4">נ</span><span class="fl" data-c="ש" style="--r:3deg;--i:5">ש</span><span class="fl" data-c="ט" style="--r:-5deg;--i:6">ט</span><span class="fl" data-c="י" style="--r:4deg;--i:7">י</span><span class="fl" data-c="י" style="--r:-3deg;--i:8">י</span><span class="fl" data-c="ן" style="--r:5deg;--i:9">ן</span><span class="fl" data-c="!" style="--r:-7deg;--i:10">!</span></span><span class="fb" aria-hidden="true"></span></h1><div class="bench" aria-hidden="true"><svg class="arc" viewBox="0 0 500 46" preserveAspectRatio="none"><path d="M0 40 L40 12 L70 30 L110 6 L150 28 L190 8 L230 30 L270 4 L310 26 L350 10 L390 30 L430 8 L470 28 L500 40"/><path d="M0 40 L45 20 L80 34 L120 12 L160 30 L200 14 L240 34 L280 10 L320 30 L360 16 L400 34 L440 14 L475 30 L500 40"/></svg><span class="coil l"></span><span class="coil r"></span><div class="crew"><span class="bed" style="animation-delay:0.00s">${ch('0-1-2-3-0-1',96)}</span><span class="bed" style="animation-delay:0.12s">${ch('5-2-0-5-1-0',96)}</span><span class="bed" style="animation-delay:0.24s">${ch('1-0-7-0-5-4',96)}</span><span class="bed" style="animation-delay:0.36s">${ch('8-3-1-1-2-2',96)}</span><span class="bed" style="animation-delay:0.48s">${ch('6-3-9-15-3-0',96)}</span><span class="bed" style="animation-delay:0.60s">${ch('3-4-3-9-0-6',96)}</span><span class="bed" style="animation-delay:0.72s">${ch('4-9-1-16-4-6',96)}</span></div><div class="table"></div><div class="desk"><i></i><i></i><i></i></div></div><p class="tag"><b>כל אחד מצייר, כולם מתפוצצים מצחוק!</b><span>מוכנים ליצור קצת בלגן? 🧟</span></p></div>
+  return `<div class="motes" aria-hidden="true"></div><div class="logo lab"><div class="kick" dir="ltr">THE CRAZIEST DRAWING PARTY</div><h1 class="st" aria-label="פרנקנשטיין!"><svg class="cw" viewBox="-2 -2 104 104" aria-hidden="true"><path d="M0 0L99.8 7.0M0 0L92.7 37.5M0 0L74.3 66.9M0 0L46.9 88.3M0 0L13.9 99.0M21.9 1.5Q17.1 4.0 22.3 9.0M22.3 9.0Q14.9 9.3 16.3 14.7M16.3 14.7Q10.8 13.9 11.3 21.2M11.3 21.2Q5.4 16.7 3.1 21.8M41.9 2.9Q32.7 7.6 40.8 16.5M40.8 16.5Q28.5 17.8 31.2 28.1M31.2 28.1Q20.7 26.5 20.7 38.8M20.7 38.8Q10.4 32.0 5.8 41.6M61.8 4.3Q48.3 11.2 59.3 24.0M59.3 24.0Q42.1 26.3 46.1 41.5M46.1 41.5Q30.5 39.1 30.0 56.5M30.0 56.5Q15.3 47.2 8.6 61.4M83.8 5.9Q65.5 15.1 79.7 32.2M79.7 32.2Q57.0 35.6 62.4 56.2M62.4 56.2Q41.4 53.0 40.4 75.9M40.4 75.9Q20.8 63.9 11.7 83.2"/></svg><svg class="cw r" viewBox="-2 -2 104 104" aria-hidden="true"><path d="M0 0L99.8 7.0M0 0L92.7 37.5M0 0L74.3 66.9M0 0L46.9 88.3M0 0L13.9 99.0M21.9 1.5Q17.1 4.0 22.3 9.0M22.3 9.0Q14.9 9.3 16.3 14.7M16.3 14.7Q10.8 13.9 11.3 21.2M11.3 21.2Q5.4 16.7 3.1 21.8M41.9 2.9Q32.7 7.6 40.8 16.5M40.8 16.5Q28.5 17.8 31.2 28.1M31.2 28.1Q20.7 26.5 20.7 38.8M20.7 38.8Q10.4 32.0 5.8 41.6M61.8 4.3Q48.3 11.2 59.3 24.0M59.3 24.0Q42.1 26.3 46.1 41.5M46.1 41.5Q30.5 39.1 30.0 56.5M30.0 56.5Q15.3 47.2 8.6 61.4M83.8 5.9Q65.5 15.1 79.7 32.2M79.7 32.2Q57.0 35.6 62.4 56.2M62.4 56.2Q41.4 53.0 40.4 75.9M40.4 75.9Q20.8 63.9 11.7 83.2"/></svg><svg class="strand" viewBox="0 0 1000 40" preserveAspectRatio="none" aria-hidden="true"><path d="M0 6Q250 30 500 14T1000 6"/><path class="s2" d="M0 10Q260 36 500 20T1000 10"/></svg><span class="fp web" aria-hidden="true">${webLetters()}</span></h1><div class="bench" aria-hidden="true"><svg class="arc" viewBox="0 0 500 46" preserveAspectRatio="none"><path d="M0 40 L40 12 L70 30 L110 6 L150 28 L190 8 L230 30 L270 4 L310 26 L350 10 L390 30 L430 8 L470 28 L500 40"/><path d="M0 40 L45 20 L80 34 L120 12 L160 30 L200 14 L240 34 L280 10 L320 30 L360 16 L400 34 L440 14 L475 30 L500 40"/></svg><span class="coil l"></span><span class="coil r"></span><div class="crew"><span class="bed" style="animation-delay:0.00s">${ch('0-1-2-3-0-1',96)}</span><span class="bed" style="animation-delay:0.12s">${ch('5-2-0-5-1-0',96)}</span><span class="bed" style="animation-delay:0.24s">${ch('1-0-7-0-5-4',96)}</span><span class="bed" style="animation-delay:0.36s">${ch('8-3-1-1-2-2',96)}</span><span class="bed" style="animation-delay:0.48s">${ch('6-3-9-15-3-0',96)}</span><span class="bed" style="animation-delay:0.60s">${ch('3-4-3-9-0-6',96)}</span><span class="bed" style="animation-delay:0.72s">${ch('4-9-1-16-4-6',96)}</span></div><div class="table"></div><div class="desk"><i></i><i></i><i></i></div></div><p class="tag"><b>כל אחד מצייר, כולם מתפוצצים מצחוק!</b><span>מוכנים ליצור קצת בלגן? </span></p></div>
   ${ui.err?`<div class="err" role="alert">${esc(ui.err)}</div>`:''}
   <div class="card stack join" style="--acc:${COLS[parseAv(me.av)[0]]||'#a8f25c'}">
-    <label>איך קוראים לך?<input id="nm" maxlength="14" autocomplete="nickname" value="${esc(me.name)}" placeholder="הקלידו כינוי…"></label>
-    <div class="maker"><div class="arrs">${PART_NAMES.map((l,i)=>`<div class="arr"><button class="ar" dir="ltr" data-part="${i}" data-dir="-1" aria-label="${l}: הקודם">›</button><span>${l}</span><button class="ar" dir="ltr" data-part="${i}" data-dir="1" aria-label="${l}: הבא">‹</button></div>`).join('')}</div><div class="big">${ch(me.av,200,ui.bump?'pop':'')}<button class="chip" id="rand">אקראי</button></div></div>
-    ${ui.joinCode?'':`<button class="btn pri" id="create" ${ui.busy?'disabled':''}>${ui.busy?'פותח חדר…':'🎮 יאללה, משחקים!<small>פותחים חדר חדש</small>'}</button><div class="or">או להצטרף לחברים</div>`}
+    <label>איך קוראים לך?<input id="nm" maxlength="14" autocomplete="nickname" value="${esc(me.name)}" placeholder="תרשום את שמך"></label>
+    <div class="maker"><div class="arrs">${PART_NAMES.map(l=>l==='דוגמה'?'קישוט':l).map((l,i)=>`<div class="arr"><button class="ar" dir="ltr" data-part="${i}" data-dir="-1" aria-label="${l}: הקודם">›</button><span>${l}</span><button class="ar" dir="ltr" data-part="${i}" data-dir="1" aria-label="${l}: הבא">‹</button></div>`).join('')}</div><div class="big">${ch(me.av,200,ui.bump?'pop':'')}<button class="chip" id="rand">אקראי</button></div></div>
+    ${ui.joinCode?'':`<button class="btn pri" id="create" ${ui.busy?'disabled':''}>${ui.busy?'פותח חדר…':'יאללה, משחקים!<small>פותחים חדר חדש</small>'}</button><div class="or">או להצטרף לחברים</div>`}
     <div class="row"><input id="code" maxlength="4" placeholder="קוד חדר" autocapitalize="characters" autocomplete="off" aria-label="קוד חדר" value="${esc(ui.joinCode)}" style="text-align:center;letter-spacing:.2em;font-weight:700;direction:ltr"><button class="btn ${ui.joinCode?'pri':'blue'}" id="join" ${ui.busy?'disabled':''}>${ui.busy?'מתחבר…':'להצטרף'}</button></div>
     ${ui.joinCode?`<button class="btn sm" id="newroom" style="justify-self:center">בעצם, אני רוצה לפתוח חדר משלי</button>`:''}
   </div>
@@ -1006,26 +1031,26 @@ function home(){
   ${wordsCard()}
   <div class="card how"><h3>איך משחקים?</h3><ol>
     <li>כל סבב, כולם מציירים ביחד <b>יצור אחד</b>. כל אחד מצייר חלק אחר: ראש, גוף, רגליים…</li>
-    <li><b>🎨 חופשי:</b> כל אחד בוחר בסוד מה החלק שלו יהיה. בסוף מצביעים על החלק הכי מצחיק.</li>
-    <li><b>✏️ קו אחד:</b> כולם מציירים על אותו דף, וכל אחד בתורו מוסיף קו אחד בצבע שלו. המתחזה לא יודע את המילה. בסוף מצביעים מי הוסיף את הקווים המוזרים.</li>
-    <li><b>🎭 המשימה הסודית:</b> כולם מקבלים משימה, למשל "צייר/י כלב". שחקן אחד מקבל משימה קצת שונה, למשל "צייר/י כלב כאילו הוא בן 100", והוא לא יודע שהיא שונה! בסוף מצביעים למי הייתה המשימה השונה. מי שזיהה מקבל 2 נקודות, ואם המתחזה ברח הוא מקבל 3.</li>
+    <li><b>חופשי:</b> כל אחד בוחר בסוד מה החלק שלו יהיה. בסוף מצביעים על החלק הכי מצחיק.</li>
+    <li><b>קו אחד:</b> כולם מציירים על אותו דף, וכל אחד בתורו מוסיף קו אחד בצבע שלו. המתחזה לא יודע את המילה. בסוף מצביעים מי הוסיף את הקווים המוזרים.</li>
+    <li><b>המשימה הסודית:</b> כולם מקבלים משימה, למשל "צייר/י כלב". שחקן אחד מקבל משימה קצת שונה, למשל "צייר/י כלב כאילו הוא בן 100", והוא לא יודע שהיא שונה! בסוף מצביעים למי הייתה המשימה השונה. מי שזיהה מקבל 2 נקודות, ואם המתחזה ברח הוא מקבל 3.</li>
   </ol></div>
   <footer>הכינוי, הדמות והמילים נשמרים רק אצלכם בטלפון. הציורים לא נשמרים בשום שרת.</footer>`;
 }
 let zapT=0;const _banner=banner;banner=function(x,y){const w=1350-(Date.now()-zapT);if(w>0)setTimeout(()=>_banner(x,y),w);else _banner(x,y)};
-function zapIn(){zapT=Date.now();const o=document.createElement('div');o.className='zapin';o.setAttribute('aria-hidden','true');o.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60 0 L44 30 L56 34 L40 62 L52 66 L34 100"/></svg><b>⚡ מתחילים! ⚡</b>';document.body.appendChild(o);try{sfx.zap?sfx.zap():sfx.win()}catch(e){}setTimeout(()=>o.remove(),1500)}
+function zapIn(){zapT=Date.now();const o=document.createElement('div');o.className='zapin';o.setAttribute('aria-hidden','true');o.innerHTML='<svg viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M60 0 L44 30 L56 34 L40 62 L52 66 L34 100"/></svg><b>מתחילים! </b>';document.body.appendChild(o);try{sfx.zap?sfx.zap():sfx.win()}catch(e){}setTimeout(()=>o.remove(),1500)}
 function lobby(){
   const on=V.players.filter(p=>p.on),s=V.set,cw=V.players.reduce((a,p)=>a+p.wc,0);
   const mn=V.set.mode==='free'?2:3;
   return `<div class="card roomc">
     <p class="mute small" style="text-align:center;margin-bottom:6px">קוד החדר · שלחו אותו לחברים</p>
     <div class="code">${esc(V.code)}</div>
-    <div class="row" style="flex-wrap:wrap"><button class="btn sm pri" id="copy" style="flex:1">📋 העתקת קישור</button><a class="btn sm green" style="flex:1;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('בואו לשחק איתי פרנקנשטיין! 🧟 מציירים יצור ביחד. קוד חדר: '+V.code+'\n'+link())}">שליחה בוואטסאפ</a></div>
+    <div class="row" style="flex-wrap:wrap"><button class="btn sm pri" id="copy" style="flex:1">העתקת קישור</button><a class="btn sm green" style="flex:1;text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('בואו לשחק איתי פרנקנשטיין! מציירים יצור ביחד. קוד חדר: '+V.code+'\n'+link())}">שליחה בוואטסאפ</a></div>
   </div>
   <h2 class="htitle">מי מחובר? (${on.length})</h2>
-  <div class="bigpl">${on.map(p=>`<div class="bp${ui.known.has(p.id)?'':' nw'}">${ch(p.av,96,ui.known.has(p.id)?'jump':'pop')}<b>${esc(p.name)}</b>${p.id==='host'?'<small>👑 פתח את החדר</small>':p.id===V.me?'<small>זה את/ה</small>':''}</div>`).join('')}</div>
-  <div class="modes">${[['free','🎨','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','🎭','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','✏️','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}><span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
-  ${isHost?`<button class="btn pri huge" id="start" ${on.length<mn?'disabled':''}>${on.length<mn?`מחכים לחברים… (צריך ${mn} לפחות)`:'מתחילים! 🧟'}</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים ש${esc((V.players.find(p=>p.id==='host')||{}).name||'המארח')} יתחיל<span class="dots"></span></b></div>`}`;
+  <div class="bigpl">${on.map(p=>`<div class="bp${ui.known.has(p.id)?'':' nw'}">${ch(p.av,96,ui.known.has(p.id)?'jump':'pop')}<b>${esc(p.name)}</b>${p.id==='host'?'<small>פתח את החדר</small>':p.id===V.me?'<small>זה את/ה</small>':''}</div>`).join('')}</div>
+  <div class="modes">${[['free','','חופשי','כל אחד בוחר מה לצייר, ומצביעים על החלק הכי מצחיק'],['imp','','המשימה הסודית','לאחד יש משימה קצת שונה, והוא לא יודע שהוא המתחזה (3+)'],['line','','קו אחד','כולם על אותו דף, כל אחד בתורו מוסיף קו. מי המתחזה? (3+)']].map(([k,i,t,d])=>`<button class="mode" data-mode="${k}" aria-pressed="${V.set.mode===k}" ${isHost?'':'disabled'}><span class="mi">${i}</span><b>${t}</b><small>${d}</small></button>`).join('')}</div>
+  ${isHost?`<button class="btn pri huge" id="start" ${on.length<mn?'disabled':''}>${on.length<mn?`מחכים לחברים… (צריך ${mn} לפחות)`:'מתחילים! '}</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים ש${esc((V.players.find(p=>p.id==='host')||{}).name||'המארח')} יתחיל<span class="dots"></span></b></div>`}`;
 }
 const rlabel=()=>`סבב ${V.round+1} מתוך ${V.set.rounds}${V.bonus?' · בונוס!':''}`;
 function pickScreen(){
@@ -1036,21 +1061,21 @@ function pickScreen(){
     <div class="ops" style="justify-content:center">${(p.sug||[]).map(w=>`<button class="chip pk" data-pw="${esc(w)}">${esc(w)}</button>`).join('')}</div>
     <div class="or">או לכתוב משהו משלך</div>
     <form class="row" id="pform"><input id="pin" maxlength="24" autocomplete="off" placeholder="למשל: לוויתן" aria-label="מילה משלך"><button class="btn pri" type="submit">זה!</button></form>
-    <p class="mute small" style="margin:0">אף אחד לא רואה מה בחרת עד החשיפה 🤫</p></div><div id="status" class="status"></div>`;
+    <p class="mute small" style="margin:0">אף אחד לא רואה מה בחרת עד החשיפה </p></div><div id="status" class="status"></div>`;
 }
 const legendL=()=>`<div class="legend">${V.crs[0].parts.map(p=>`<span><i style="background:${p.col}"></i>${nm(p.pid)}</span>`).join('')}</div>`;
 function drawScreenL(){
   const T=V.turn||{},cr=V.crs[0],mp=V.mine&&cr.parts[V.mine[1]],mine=T.pid===V.me,who=cr.parts.find(p=>p.pid===T.pid);
   const card=!mp?`<div class="card wait">${ch(me.av,50,'busy')}<b>נכנסתם באמצע. בסבב הבא גם אתם משחקים.</b></div>`
-    :mp.imp?`<div class="card mission imp"><div class="lbl">🤫 את/ה <b>המתחזה!</b> רמז: <b>${esc(V.cat)}</b></div><div class="lbl">תסתכל/י מה האחרים מוסיפים, ובתור שלך תוסיף/י קו אחד שנראה רגיל.</div></div>`
+    :mp.imp?`<div class="card mission imp"><div class="lbl">את/ה <b>המתחזה!</b> רמז: <b>${esc(V.cat)}</b></div><div class="lbl">תסתכל/י מה האחרים מוסיפים, ובתור שלך תוסיף/י קו אחד שנראה רגיל.</div></div>`
     :`<div class="card mission"><div class="lbl">המילה</div><div class="wd"><b>${esc(mp.word)}</b></div><div class="lbl">כל אחד בתורו מוסיף קו אחד. אל תהיו ברורים מדי, המתחזה מסתכל!</div></div>`;
-  const turn=`<div class="lturn${mine?' me':''}" style="--c:${who?who.col:'#17110d'}">${avOf(T.pid,44,mine?'jump':'busy')}<b>${mine?'התור שלך! קו אחד ✏️':'התור של '+nm(T.pid)}</b><small>קו ${(T.n||0)+1} מתוך ${T.of||0}</small></div>`;
+  const turn=`<div class="lturn${mine?' me':''}" style="--c:${who?who.col:'#17110d'}">${avOf(T.pid,44,mine?'jump':'busy')}<b>${mine?'התור שלך! קו אחד ':'התור של '+nm(T.pid)}</b><small>קו ${(T.n||0)+1} מתוך ${T.of||0}</small></div>`;
   return `<h2 class="htitle">${rlabel()}</h2>${card}${turn}${timer()}<div class="cvwrap">${mp?'<canvas id="cv" aria-label="הדף המשותף"></canvas>':'<canvas data-one="0-0" style="width:100%;display:block"></canvas>'}</div>${legendL()}<div id="status" class="status"></div>`;
 }
 function voteScreenL(){
   const cr=V.crs[0],big=`<div class="cvwrap"><canvas data-one="0-0" style="width:100%;display:block"></canvas></div>${legendL()}`;
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${big}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
-  return `<h2 class="htitle">מי המתחזה? 🕵️</h2>${timer()}${big}<div class="card"><div class="vparts">${cr.parts.map((p,pi)=>{const own=V.mine&&V.mine[1]===pi;return `<button class="chip vp" data-vp="0-${pi}" aria-pressed="false" ${own?'disabled':''}><i class="sw0" style="background:${p.col}"></i>${avOf(p.pid,30)}<span style="flex:1">${nm(p.pid)}${own?' (את/ה)':''}</span></button>`}).join('')}</div></div><button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
+  return `<h2 class="htitle">מי המתחזה? </h2>${timer()}${big}<div class="card"><div class="vparts">${cr.parts.map((p,pi)=>{const own=V.mine&&V.mine[1]===pi;return `<button class="chip vp" data-vp="0-${pi}" aria-pressed="false" ${own?'disabled':''}><i class="sw0" style="background:${p.col}"></i>${avOf(p.pid,30)}<span style="flex:1">${nm(p.pid)}${own?' (את/ה)':''}</span></button>`}).join('')}</div></div><button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
 }
 const myTask=p=>V.task||'צייר/י '+p.word;
 function drawScreen(){
@@ -1058,7 +1083,7 @@ function drawScreen(){
   if(V.set.mode!=='imp')return drawScreenF();
   if(!V.mine)return `<h2 class="htitle">${rlabel()}</h2>${timer()}<div class="card wait">${ch(me.av,58,'busy')}<div><b>כולם מציירים עכשיו<span class="dots"></span></b><div class="mute small">נכנסתם באמצע. בסבב הבא גם אתם מציירים, ובינתיים תוכלו להצביע.</div></div></div><div id="status" class="status"></div>`;
   const [ci,pi]=V.mine,p=V.crs[ci].parts[pi];
-  const card=`<div class="card mission"><div class="lbl">🎭 המשימה שלך</div><div class="wd"><b style="font-size:clamp(22px,6vw,34px)">${esc(myTask(p))}</b></div><div class="lbl">⚠️ אחד מכם קיבל משימה קצת שונה משל כולם, ואולי הוא בכלל לא יודע. בסוף תראו את כל הציורים ותנחשו מי!</div></div>`;
+  const card=`<div class="card mission"><div class="lbl">המשימה שלך</div><div class="wd"><b style="font-size:clamp(22px,6vw,34px)">${esc(myTask(p))}</b></div><div class="lbl">אחד מכם קיבל משימה קצת שונה משל כולם, ואולי הוא בכלל לא יודע. בסוף תראו את כל הציורים ותנחשו מי!</div></div>`;
   return `<h2 class="htitle">${rlabel()}</h2>${card}
   
   ${timer()}
@@ -1079,14 +1104,14 @@ function drawScreenF(){
   <button class="btn pri dbtn" id="done">סיימתי!</button>
   <div id="status" class="status"></div>`;
 }
-const fullC=(ci,cls='')=>`<div class="full ${cls}"><canvas data-full="${ci}"></canvas>${cls==='rv'?'<div class="curtain">🥁</div>':''}</div>`;
+const fullC=(ci,cls='')=>`<div class="full ${cls}"><canvas data-full="${ci}"></canvas>${cls==='rv'?'<div class="curtain"></div>':''}</div>`;
 function revealScreen(){if(V.set.mode==='imp')return `<h2 class="htitle">הנה כל הציורים!</h2>${gridC(0,(q,qi,cvs)=>`<figure class="dcell">${cvs}<b>${nm(q.pid)}</b></figure>`)}`;return `<h2 class="htitle">והיצור הוא…</h2>${V.crs.map((c,ci)=>fullC(ci,'rv')).join('')}`}
 function guessScreen(){return ''}
 function voteScreen(){
   if(V.set.mode==='line')return voteScreenL();
   if(V.set.mode!=='imp')return voteScreenF();
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${V.crs.map((c,ci)=>fullC(ci)).join('')}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
-  let h=`<h2 class="htitle">למי הייתה משימה שונה? 🎭</h2>${timer()}`;
+  let h=`<h2 class="htitle">למי הייתה משימה שונה? </h2>${timer()}`;
   h+=`<p class="mute small" style="color:#fff;text-align:center;margin-top:0">לחצו על הציור שנראה לכם מוזר</p>`+gridC(0,(q,qi,cvs)=>{const own=V.mine&&V.mine[1]===qi;return `<button class="dcell vp" data-vp="0-${qi}" aria-pressed="false" ${own?'disabled':''}>${cvs}<b>${nm(q.pid)}${own?' (את/ה)':''}</b></button>`});
   return h+`<button class="btn pri" id="sendv" style="width:100%" disabled>זה המתחזה!</button><div id="status" class="status"></div>`;
 }
@@ -1095,9 +1120,9 @@ function resultsScreen(){
   const r=V.res;let h=`<div class="card" style="text-align:center"><div class="mute small">המילה הייתה</div><div class="bigword">${esc(r.word)}</div>${r.wby?`<div class="mute small">(מילה של ${nm(r.wby)})</div>`:''}</div>`;
   V.crs.forEach((c,ci)=>{
     const ip=c.parts.find(p=>p.imp),ok=r.caught[ci];
-    h+=`<div class="card reveal-imp ${ok?'ok':'no'}">${avOf(ip.pid,80,ok?'':'jump')}<div><div class="mute small">${r.task?'המשימה השונה הייתה אצל':'המתחזה היה'}</div><b>${nm(ip.pid)}</b><div>${ok?'🚨 נתפס!':'😎 ברח לכם!'}</div>${r.task?`<div style="margin-top:6px">🎭 המשימה שלו: <b style="font-size:20px;display:inline">${esc(r.task)}</b></div><div class="mute small">כל השאר: צייר/י ${esc(r.word)}</div>`:''}</div></div>`;
-    if(V.set.mode==='line'){h+=`<div class="cvwrap"><canvas data-one="0-0" style="width:100%;display:block"></canvas></div><div class="card"><table class="ptab">${c.parts.map(q=>`<tr${q.imp?' class="top"':''}><td><i class="sw0" style="background:${q.col}"></i></td><td>${avOf(q.pid,32)}</td><td><div class="w">${nm(q.pid)}${q.imp?' 🤫':''}</div></td><td style="text-align:left;font-weight:700;white-space:nowrap">${q.votes?'🗳️ '+q.votes:''}</td></tr>`).join('')}</table></div>`;return}
-    h+=gridC(ci,(q,qi,cvs)=>`<figure class="dcell${q.imp?' isimp':''}">${cvs}<b>${nm(q.pid)}${q.imp?' 🤫':''}</b><small>${q.votes?'🗳️ '+(q.votes===1?'קול אחד':q.votes+' קולות'):'&nbsp;'}</small></figure>`);
+    h+=`<div class="card reveal-imp ${ok?'ok':'no'}">${avOf(ip.pid,80,ok?'':'jump')}<div><div class="mute small">${r.task?'המשימה השונה הייתה אצל':'המתחזה היה'}</div><b>${nm(ip.pid)}</b><div>${ok?'נתפס!':'ברח לכם!'}</div>${r.task?`<div style="margin-top:6px">המשימה שלו: <b style="font-size:20px;display:inline">${esc(r.task)}</b></div><div class="mute small">כל השאר: צייר/י ${esc(r.word)}</div>`:''}</div></div>`;
+    if(V.set.mode==='line'){h+=`<div class="cvwrap"><canvas data-one="0-0" style="width:100%;display:block"></canvas></div><div class="card"><table class="ptab">${c.parts.map(q=>`<tr${q.imp?' class="top"':''}><td><i class="sw0" style="background:${q.col}"></i></td><td>${avOf(q.pid,32)}</td><td><div class="w">${nm(q.pid)}${q.imp?' ':''}</div></td><td style="text-align:left;font-weight:700;white-space:nowrap">${q.votes?''+q.votes:''}</td></tr>`).join('')}</table></div>`;return}
+    h+=gridC(ci,(q,qi,cvs)=>`<figure class="dcell${q.imp?' isimp':''}">${cvs}<b>${nm(q.pid)}${q.imp?' ':''}</b><small>${q.votes?''+(q.votes===1?'קול אחד':q.votes+' קולות'):'&nbsp;'}</small></figure>`);
   });
   const b=V.players.slice().sort((a,c)=>c.score-a.score);
   h+=`<div class="card board">${b.map((p,i)=>`<div class="pl"><span class="n">${i+1}</span>${ch(p.av,36)}${esc(p.name)}${r.gain[p.id]?` <small style="color:var(--g)">+${r.gain[p.id]}</small>`:''}<b>${p.score}</b></div>`).join('')}</div>
@@ -1110,7 +1135,7 @@ function voteScreenF(){
   if(V.sent)return `<h2 class="htitle">ההצבעה נשלחה!</h2>${timer()}${V.crs.map((c,ci)=>fullC(ci)).join('')}<div class="card wait">${ch(me.av,58,'busy')}<b>מחכים לשאר השחקנים<span class="dots"></span></b></div><div id="status" class="status"></div>`;
   let h=`<h2 class="htitle">מה הכי מצחיק?</h2>${timer()}`;
   V.crs.forEach((c,ci)=>{
-    h+=`<div class="gname">🧟 ${esc(c.name)}</div>`+fullC(ci)+`<div class="card"><div class="vparts">${c.parts.map((p,pi)=>{const own=V.mine&&V.mine[0]===ci&&V.mine[1]===pi;return `<button class="chip vp" data-vp="${ci}-${pi}" aria-pressed="false" ${own?'disabled':''}><span>${pi+1}. ה${esc(p.label)}</span><b>${esc(p.word)}</b>${own?'<small>שלך</small>':''}</button>`}).join('')}</div></div>`;
+    h+=`<div class="gname">${esc(c.name)}</div>`+fullC(ci)+`<div class="card"><div class="vparts">${c.parts.map((p,pi)=>{const own=V.mine&&V.mine[0]===ci&&V.mine[1]===pi;return `<button class="chip vp" data-vp="${ci}-${pi}" aria-pressed="false" ${own?'disabled':''}><span>${pi+1}. ה${esc(p.label)}</span><b>${esc(p.word)}</b>${own?'<small>שלך</small>':''}</button>`}).join('')}</div></div>`;
   });
   return h+`<button class="btn pri" id="sendv" style="width:100%" disabled>הצבעה</button><div id="status" class="status"></div>`;
 }
@@ -1118,8 +1143,8 @@ function resultsScreenF(){
   const r=V.res;let h='';
   const max=Math.max(0,...V.crs.flatMap(c=>c.parts.map(p=>p.votes)));
   V.crs.forEach((c,ci)=>{
-    h+=`<div class="gname">🧟 ${esc(c.name)}</div>`+fullC(ci);
-    h+=`<div class="card"><table class="ptab">${c.parts.map(p=>{const top=max&&p.votes===max;return `<tr${top?' class="top"':''}><td>${avOf(p.pid,36,top?'jump':'')}</td><td><small>ה${esc(p.label)} של ${nm(p.pid)}</small><div class="w">${esc(p.word)}${p.by?` <small>(מילה של ${nm(p.by)})</small>`:''}</div></td><td style="text-align:left;font-size:17px;font-weight:700;white-space:nowrap">${p.votes?'😂 '+p.votes:''}${top?' 🏆':''}</td></tr>`}).join('')}</table></div>`;
+    h+=`<div class="gname">${esc(c.name)}</div>`+fullC(ci);
+    h+=`<div class="card"><table class="ptab">${c.parts.map(p=>{const top=max&&p.votes===max;return `<tr${top?' class="top"':''}><td>${avOf(p.pid,36,top?'jump':'')}</td><td><small>ה${esc(p.label)} של ${nm(p.pid)}</small><div class="w">${esc(p.word)}${p.by?` <small>(מילה של ${nm(p.by)})</small>`:''}</div></td><td style="text-align:left;font-size:17px;font-weight:700;white-space:nowrap">${p.votes?''+p.votes:''}${top?' ':''}</td></tr>`}).join('')}</table></div>`;
   });
   const b=V.players.slice().sort((a,c)=>c.score-a.score);
   h+=`<div class="card board">${b.map((p,i)=>`<div class="pl"><span class="n">${i+1}</span>${ch(p.av,36)}${esc(p.name)}${r.gain[p.id]?` <small style="color:var(--g)">+${r.gain[p.id]}</small>`:''}<b>${p.score}</b></div>`).join('')}</div>
@@ -1135,7 +1160,7 @@ function endScreen(){
   <div class="card board">${b.map((p,i)=>`<div class="pl"><span class="n">${i+1}</span>${ch(p.av,40)}${esc(p.name)}<b>${p.score}</b></div>`).join('')}</div>
   ${(V.titles||[]).length?`<h2 class="htitle">התארים</h2><div class="titles">${V.titles.map(t=>`<div class="tt"><div class="ic">${t.i}</div>${avOf(t.pid,46,'jump')}<b>${esc(t.t)}</b><span>${nm(t.pid)}</span><small>${esc(t.d)}</small></div>`).join('')}</div>`:''}
   <h2 class="htitle">הגלריה של היצורים</h2>
-  <div class="gal">${GAL.map((g,i)=>`<figure><canvas data-gal="${i}"></canvas><b>${esc(g.name)}</b><small>${g.parts.map(p=>`${esc(p.word)} (${esc(p.who)})`).join(' · ')}</small><a data-dl="${i}" download="${esc(g.name)}.png" href="#">שמירת תמונה</a></figure>`).join('')||'<p class="mute">אין יצורים 😅</p>'}</div>
+  <div class="gal">${GAL.map((g,i)=>`<figure><canvas data-gal="${i}"></canvas><b>${esc(g.name)}</b><small>${g.parts.map(p=>`${esc(p.word)} (${esc(p.who)})`).join(' · ')}</small><a data-dl="${i}" download="${esc(g.name)}.png" href="#">שמירת תמונה</a></figure>`).join('')||'<p class="mute">אין יצורים </p>'}</div>
   <div class="stack" style="margin-top:16px">${isHost?`<button class="btn pri" id="again">עוד משחק!</button><button class="btn" id="tolobby">חזרה לחדר (להוסיף שחקנים ומילים)</button>`:`<div class="card wait">${ch(me.av,58)}<b>מחכים שהמארח יתחיל משחק חדש<span class="dots"></span></b></div>`}</div>`;
 }
 function status(){
@@ -1179,7 +1204,7 @@ function render(){
     if(ph!==pv.ph||k!==pv.k){
       if(ph==='pick'){sfx.turn();if(V.mine)banner('ה'+V.crs[V.mine[0]].parts[V.mine[1]].label+'!','מה זה יהיה?')}
       else if(ph==='draw'&&V.set.mode==='free'){sfx.pop();if(V.mine)banner('ציירו!',V.crs[V.mine[0]].parts[V.mine[1]].word)}
-      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(V.set.mode==='imp'){banner('המשימה שלך 🎭',myTask(p))}else if(p.imp){sfx.twist();banner('את/ה המתחזה! 🤫','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
+      else if(ph==='draw'){sfx.turn();if(V.mine){const p=V.crs[V.mine[0]].parts[V.mine[1]];if(V.set.mode==='imp'){banner('המשימה שלך ',myTask(p))}else if(p.imp){sfx.twist();banner('את/ה המתחזה! ','אל תיתפס')}else banner(p.word,'אחד מכם מתחזה…')}}
       else if(ph==='reveal'){sfx.drum(18);setTimeout(()=>{sfx.win();confetti(70)},1650)}
       else if(ph==='guess'){sfx.poll();banner('מה ציירו?')}
       else if(ph==='vote'){sfx.poll();banner(V.set.mode!=='free'?'מי המתחזה?':'מה הכי מצחיק?')}
@@ -1223,7 +1248,7 @@ document.addEventListener('click',async e=>{
   else if(b.id==='create'){if(needName())return;hostCreate()}
   else if(b.id==='newroom'){ui.joinCode='';history.replaceState(null,'',location.pathname);render()}
   else if(b.id==='join'){if(needName())return;const c=(ui.joinCode||'').trim();if(c.length!==4){ui.err='קוד החדר הוא 4 אותיות באנגלית.';render();return}join(c)}
-  else if(b.id==='copy'){try{await navigator.clipboard.writeText(link());b.textContent='✅ הועתק!';b.classList.add('okp')}catch(x){b.textContent=link()}}
+  else if(b.id==='copy'){try{await navigator.clipboard.writeText(link());b.textContent='הועתק!';b.classList.add('okp')}catch(x){b.textContent=link()}}
   else if(d.rmw!==undefined){myWords.splice(+d.rmw,1);saveWords();rerenderWords()}
   else if(d.mode)send({t:'set',mode:d.mode});
   else if(d.time)send({t:'set',time:+d.time});
