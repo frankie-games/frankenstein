@@ -780,7 +780,7 @@ function startRound(){
   const body=H.set.mode==='body',W2=body?task.replace('צייר/י ',''):'';
   H.crs=groups.map((g,gi)=>({imp:imps[gi],strokes:[],parts:g.map((pid,i)=>({pid,label:body?BL(g.length)[i]:'ציור',word:body&&pid===imps[gi]?W2:W,imp:pid===imps[gi]}))}));
   H.votes={};H.done=new Set();H.res=null;
-  H.phase='draw';H.dur=H.set.time*1000;H.dl=Date.now()+H.dur;
+  H.phase='draw';H.dur=(H.set.mode==='body'?90:H.set.time)*1000;H.dl=Date.now()+H.dur;
   if(H.set.mode==='line'){H.crs[0].parts.forEach((p,i)=>p.col=LCOL[i%LCOL.length]);H.order=[...ids,...ids];H.turn=0;H.tdrew=false;H.dur=TURN;H.dl=Date.now()+TURN}
   STK=[];ui.stKey=stKey();toAll({t:'cr',s:[],k:stKey()});
 }
